@@ -3,9 +3,8 @@ import { motion, useReducedMotion } from "motion/react";
 
 import schedaddleImg from "../assets/schedaddle.png";
 import digImg from "../assets/dig-home.jpg";
-// Cropped to the card's own 4:3 rather than reusing the case study's 16:10
-// screenshot, which object-cover would trim through the middle of the sidebar.
-import pennypalImg from "../assets/pennypal-card.jpg";
+import pennypalImg from "../assets/pennypal-dashboard.jpg";
+import { TogetherPhone } from "../components/together-phone";
 
 const BARLOW_CONDENSED: React.CSSProperties = { fontFamily: "'Barlow Condensed', sans-serif" };
 const MONO: React.CSSProperties = { fontFamily: "'DM Mono', monospace" };
@@ -19,12 +18,41 @@ const IQBAL_OPTICAL: React.CSSProperties = { ...BARLOW_CONDENSED, marginLeft: "-
 
 // The line under each project is the outcome, not "Case study · 2026". A
 // recruiter deciding in under a minute never opens the case study; whatever
-// the card fails to say does not get said. Both of these are claims the case
-// study actually substantiates.
-const projects = [
+// the card fails to say does not get said. Every one of these is a claim the
+// case study actually substantiates. The tags are each page's own kicker and
+// year, so the card and the page never disagree about what the work was.
+//
+// Each panel takes a pale tint from its own product (DIG's apricot,
+// Schedaddle's green cells, PennyPal's navy) so the grid reads as four
+// different things before a word of it is read. The tints stay this pale so
+// the ink footer is still the only saturated field on the page.
+type Project = {
+  title: string;
+  outcome: string;
+  tags: string[];
+  tint: string;
+  to: string;
+  image?: string;
+  imageAlt?: string;
+  phone?: boolean;
+};
+
+const projects: Project[] = [
+  {
+    title: "Real Together",
+    outcome: "A BeReal feature with zero new notifications",
+    tags: ["Feature concept", "2026"],
+    tint: "#E4E0EC",
+    // The one card that moves: the feature is two posts becoming one, and a
+    // still frame can only show the after.
+    phone: true,
+    to: "/work/real-together",
+  },
   {
     title: "Schedaddle",
-    outcome: "15-screen prototype, 5-module spec",
+    outcome: "Building it end to end, from interviews to launch",
+    tags: ["In progress", "2026"],
+    tint: "#DCEBDF",
     image: schedaddleImg,
     imageAlt: "Schedaddle Figma prototype screens",
     to: "/work/schedaddle",
@@ -32,6 +60,8 @@ const projects = [
   {
     title: "DIG Magazine",
     outcome: "Category nav from two levels to one",
+    tags: ["Web redesign", "2026"],
+    tint: "#F3DFC4",
     image: digImg,
     imageAlt: "The redesigned DIG Magazine homepage",
     to: "/work/dig",
@@ -39,6 +69,8 @@ const projects = [
   {
     title: "PennyPal",
     outcome: "Four of five brief features cut to ship",
+    tags: ["Product and build", "2025"],
+    tint: "#DAE0EA",
     image: pennypalImg,
     imageAlt: "The PennyPal budgeting dashboard",
     to: "/work/pennypal",
@@ -47,27 +79,56 @@ const projects = [
 
 const EASE = [0.23, 1, 0.32, 1] as const;
 
-function ProjectCard({ project }: { project: (typeof projects)[number] }) {
+function ProjectCard({ project }: { project: Project }) {
+  // The whole screenshot always shows: it is fitted inside the panel with a
+  // margin on every side rather than cropped to fill it. Hover lifts it
+  // slightly out of the panel.
+  const lift = "transition-transform duration-500 ease-out group-hover:-translate-y-[2%]";
   return (
     <Link
       to={project.to}
       className="group block focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand"
     >
-      <div className="overflow-hidden bg-muted aspect-[4/3] mb-5" style={{ borderRadius: "2px" }}>
-        <img
-          src={project.image}
-          alt={project.imageAlt}
-          loading="lazy"
-          className="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
-        />
-      </div>
-      <h3
-        className="text-[clamp(24px,3vw,36px)] font-bold uppercase leading-none tracking-tight transition-colors group-hover:text-brand"
-        style={BARLOW_CONDENSED}
+      <div
+        className="relative overflow-hidden aspect-[4/3] mb-5"
+        style={{ borderRadius: "2px", backgroundColor: project.tint }}
       >
-        {project.title}
-      </h3>
-      <p className="text-xs text-foreground mt-2" style={MONO}>
+        <div className="absolute inset-[7%] flex items-center justify-center">
+          {project.phone ? (
+            <div className={`w-[33%] ${lift}`}>
+              <TogetherPhone />
+            </div>
+          ) : (
+            <img
+              src={project.image}
+              alt={project.imageAlt}
+              loading="lazy"
+              className={`block max-w-full max-h-full w-auto h-auto shadow-[0_0_0_1px_rgba(0,0,0,0.08),0_12px_32px_-12px_rgba(0,0,0,0.25)] ${lift}`}
+              style={{ borderRadius: "4px" }}
+            />
+          )}
+        </div>
+      </div>
+      <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-2">
+        <h3
+          className="text-[clamp(24px,3vw,36px)] font-bold uppercase leading-none tracking-tight transition-colors group-hover:text-brand"
+          style={BARLOW_CONDENSED}
+        >
+          {project.title}
+        </h3>
+        <ul className="flex gap-1.5">
+          {project.tags.map((t) => (
+            <li
+              key={t}
+              className="text-[10px] uppercase tracking-[0.15em] text-foreground/80 border border-foreground/25 px-1.5 py-0.5"
+              style={MONO}
+            >
+              {t}
+            </li>
+          ))}
+        </ul>
+      </div>
+      <p className="text-sm text-foreground/80 mt-2" style={{ fontWeight: 300 }}>
         {project.outcome}
       </p>
     </Link>
@@ -79,7 +140,6 @@ export function Home() {
 
   // The name arrives as two masked lines rather than a fade, because the two
   // lines are the one place on the site where type is the entire composition.
-  // Everything after it is a plain rise, so the hero keeps the only flourish.
   const line = (delay: number) =>
     reduced
       ? {}
@@ -89,14 +149,6 @@ export function Home() {
           transition: { duration: 0.9, ease: EASE, delay },
         };
 
-  const rise = (delay: number) =>
-    reduced
-      ? {}
-      : {
-          initial: { opacity: 0, y: 16 },
-          animate: { opacity: 1, y: 0 },
-          transition: { duration: 0.7, ease: EASE, delay },
-        };
 
   return (
     <>
@@ -125,13 +177,9 @@ export function Home() {
           </motion.div>
         </div>
 
-        <motion.p
-          className="text-xs uppercase tracking-[0.25em] text-foreground/80 mt-8"
-          style={MONO}
-          {...rise(0.5)}
-        >
-          Product Management @ BeReal
-        </motion.p>
+        <p className="text-xs uppercase tracking-[0.25em] text-foreground/80 mt-8" style={MONO}>
+          Product Manager
+        </p>
       </section>
 
       {/* WORK, with no "Work" label. Project cards under a rule are legible as

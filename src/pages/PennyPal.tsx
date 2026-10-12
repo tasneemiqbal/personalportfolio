@@ -100,7 +100,7 @@ export function PennyPal() {
       <CaseStudyHero
         kicker="Case study · Product and build"
         title="PennyPal"
-        lede="A class brief asked for per-category budgets, receipt scanning, resettable budget periods and threshold alerts, on a timeline of about seven weeks. I cut four of the five and shipped a budgeting app that works."
+        lede="The brief asked for per-category budgets, receipt scanning, resettable budget periods and threshold alerts, on a timeline of about seven weeks. I cut four of the five and shipped a budgeting app that works."
         meta={[
           ["My role", "Product lead"],
           ["Timeline", "March to May 2025"],
@@ -264,8 +264,8 @@ export function PennyPal() {
 
       <CaseStudyFoot
         text="Another project where the interesting part was what got cut."
-        nextLabel="Next: Schedaddle"
-        nextTo="/work/schedaddle"
+        nextLabel="Next: Real Together"
+        nextTo="/work/real-together"
       />
     </main>
   );

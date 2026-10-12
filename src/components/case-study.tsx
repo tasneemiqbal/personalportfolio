@@ -272,6 +272,74 @@ export function Figure({ src, alt, caption }: { src: string; alt: string; captio
   );
 }
 
+/**
+ * App screens shown inside a phone. The rounded bezel is the one exception to
+ * --radius: 0 on this site, because it is drawing an object, not a surface.
+ * Sizes are percentages of the phone's own width so the bezel, the corners
+ * and the island stay in proportion at every column width.
+ */
+export function PhoneShell({ children }: { children: React.ReactNode }) {
+  return (
+    <div className="relative bg-[#0b0b0b] p-[3.5%] rounded-[14%/6.5%] shadow-[0_0_0_1px_rgba(0,0,0,0.12)]">
+      <div className="relative overflow-hidden rounded-[11%/5.1%] bg-black">
+        {children}
+        <span aria-hidden className="absolute left-1/2 top-[1.4%] -translate-x-1/2 w-[30%] h-[3.2%] rounded-full bg-black" />
+      </div>
+    </div>
+  );
+}
+
+export function Phone({ src, alt }: { src: string; alt: string }) {
+  return (
+    <PhoneShell>
+      <img src={src} alt={alt} loading="lazy" className="block w-full h-auto" />
+    </PhoneShell>
+  );
+}
+
+/**
+ * The hosted prototype, live and clickable. Below 760px wide it draws its own
+ * phone and puts its demo controls in a button underneath, so the frame is
+ * sized to that layout rather than wrapped in a second bezel. The screens
+ * around it are static figures, so the page still reads if the other origin
+ * is down.
+ */
+export function LivePrototype({ src, title, caption }: { src: string; title: string; caption: string }) {
+  return (
+    <figure className="my-10 w-full max-w-[360px]">
+      <iframe
+        src={src}
+        title={title}
+        loading="lazy"
+        className="block w-full border border-border bg-[#F7F6F3]"
+        style={{ aspectRatio: "360 / 780", borderRadius: "2px" }}
+      />
+      <figcaption className="text-xs uppercase tracking-[0.2em] text-foreground/80 mt-4 leading-relaxed" style={MONO}>
+        {caption}
+      </figcaption>
+    </figure>
+  );
+}
+
+/**
+ * Phones in flow order: four across on desktop, two on a phone, at a size
+ * where the copy on each screen is still legible.
+ */
+export function Frames({ items }: { items: { src: string; alt: string; caption: string }[] }) {
+  return (
+    <div className="grid grid-cols-2 md:grid-cols-4 gap-x-5 sm:gap-x-8 gap-y-10 max-w-5xl my-10">
+      {items.map((f) => (
+        <figure key={f.caption}>
+          <Phone src={f.src} alt={f.alt} />
+          <figcaption className="text-xs uppercase tracking-[0.2em] text-foreground/80 mt-4 leading-relaxed" style={MONO}>
+            {f.caption}
+          </figcaption>
+        </figure>
+      ))}
+    </div>
+  );
+}
+
 export function CaseStudyFoot({
   text,
   nextLabel,
