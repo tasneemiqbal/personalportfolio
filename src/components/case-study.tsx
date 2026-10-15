@@ -11,7 +11,9 @@ export const MONO: React.CSSProperties = { fontFamily: "'DM Mono', monospace" };
  * A quieter type scale a page can opt into by wrapping itself in
  * <Compact>. The default sizes were set for long-form reading; a short case
  * study set at those sizes shouts, so each size below steps down one notch
- * rather than shrinking everything by one ratio.
+ * rather than shrinking everything by one ratio. Images, galleries and
+ * embeds also centre on the page, so a figure narrower than the page no
+ * longer leaves a wide empty gutter on its right.
  */
 const CompactContext = createContext(false);
 export function Compact({ children }: { children: React.ReactNode }) {
@@ -270,10 +272,15 @@ export function ComparisonTable({
 }
 
 export function Gallery({ columns = 2, children }: { columns?: 2 | 3; children: React.ReactNode }) {
+  const compact = useCompact();
   // Written out rather than interpolated so Tailwind's scanner sees both classes.
   const cols = columns === 3 ? "md:grid-cols-3" : "md:grid-cols-2";
   return (
-    <div className={`grid grid-cols-1 ${cols} gap-8 max-w-5xl [&>figure]:max-w-none [&>figure]:my-0`}>{children}</div>
+    <div
+      className={`grid grid-cols-1 ${cols} gap-8 max-w-5xl ${compact ? "mx-auto my-8" : ""} [&>figure]:max-w-none [&>figure]:my-0`}
+    >
+      {children}
+    </div>
   );
 }
 
@@ -285,8 +292,9 @@ export function Gallery({ columns = 2, children }: { columns?: 2 | 3; children: 
  * shown as static figures.
  */
 export function Embed({ src, title, caption }: { src: string; title: string; caption: string }) {
+  const compact = useCompact();
   return (
-    <figure className="my-6 max-w-2xl">
+    <figure className={`my-6 max-w-2xl ${compact ? "mx-auto" : ""}`}>
       <div className="overflow-hidden bg-muted border border-border" style={{ borderRadius: "2px" }}>
         <iframe
           src={src}
@@ -305,8 +313,9 @@ export function Embed({ src, title, caption }: { src: string; title: string; cap
 }
 
 export function Figure({ src, alt, caption }: { src: string; alt: string; caption: string }) {
+  const compact = useCompact();
   return (
-    <figure className="my-6 max-w-2xl">
+    <figure className={`my-6 max-w-2xl ${compact ? "mx-auto" : ""}`}>
       <div className="overflow-hidden bg-muted border border-border" style={{ borderRadius: "2px" }}>
         <img src={src} alt={alt} loading="lazy" className="w-full h-auto" />
       </div>

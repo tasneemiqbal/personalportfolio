@@ -1,7 +1,7 @@
 import { motion } from "motion/react";
 import { Link } from "react-router";
 
-import portrait from "../assets/portrait.jpg";
+import portrait from "../assets/portfolio-pic-1.jpg";
 import { PortraitDoodles } from "../components/doodles";
 
 const BARLOW_CONDENSED: React.CSSProperties = { fontFamily: "'Barlow Condensed', sans-serif" };
