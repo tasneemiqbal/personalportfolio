@@ -1,6 +1,8 @@
 import {
   CardGrid,
   Callout,
+  Compact,
+  ComparisonTable,
   CaseStudyFoot,
   CaseStudyHero,
   Frames,
@@ -17,10 +19,18 @@ import waitingImg from "../assets/real-together/waiting.jpg";
 import tagAlertImg from "../assets/real-together/tag-alert.jpg";
 import togetherImg from "../assets/real-together/together.jpg";
 import nobodyPostedImg from "../assets/real-together/nobody-posted.jpg";
-import completedLaterImg from "../assets/real-together/completed-later.jpg";
 
 const PROTOTYPE = "https://real-together.vercel.app/";
 const FIGMA = "https://www.figma.com/design/5YVAdQwniGI4c15NnduwlI";
+
+// The screen testing turned against, shown where the page says so.
+const rejected = [
+  {
+    src: nobodyPostedImg,
+    alt: "Sam's solo post with the line no one you tagged posted this time, your bereal is still up",
+    caption: "no one you tagged posted",
+  },
+];
 
 const flow = [
   {
@@ -45,17 +55,18 @@ const flow = [
   },
 ];
 
-const states = [
-  {
-    src: nobodyPostedImg,
-    alt: "Sam's solo post with the line no one you tagged posted this time, your bereal is still up",
-    caption: "frame never completes",
-  },
-  {
-    src: completedLaterImg,
-    alt: "A together card with a banner saying a friend posted 3 h later and the post is a together now",
-    caption: "completed later",
-  },
+// Her scores, Reach x Impact x Confidence / Effort. Real Together v1 is third
+// on the number and was still the pick, and the lines under the table say
+// why: the higher two only serve people who are still posting.
+const rice: string[][] = [
+  ["Real Break", "6", "1.5", "0.8", "1", "7.2"],
+  ["Real Note", "7", "2", "0.7", "2", "4.9"],
+  ["Real Together v1", "4", "3", "0.7", "2", "4.2"],
+  ["Bring Back", "5", "2", "0.7", "2", "3.5"],
+  ["Pick the Moment", "6", "1.5", "0.6", "3", "1.8"],
+  ["Real Together full (Bluetooth)", "4", "3", "0.5", "4", "1.5"],
+  ["Save My Year", "3", "0.5", "0.9", "2", "0.7"],
+  ["Real Distance", "2", "1", "0.6", "3", "0.4"],
 ];
 
 const decisions = [
@@ -88,102 +99,120 @@ const quotes = [
 
 export function RealTogether() {
   return (
-    <main>
-      <CaseStudyHero
-        kicker="Case study · BeReal feature concept"
-        title="Real Together"
-        lede="Turning a tag into proof. When a friend you tagged posts their own BeReal in the same window, your two posts become one card."
-        meta={[
-          ["My role", "Product Management Extern"],
-          ["Timeline", "Fall 2026"],
-          ["Tools", "Figma, Canva, HTML, CSS, JavaScript"],
-        ]}
-        links={[
-          { label: "Try the prototype", href: PROTOTYPE },
-          { label: "Figma flow map", href: FIGMA },
-        ]}
-      />
-
-      <Section heading="A tag is a one-way caption">
-        <Prose>
-          Nothing confirms the friend was actually there. Four friends at one table produce four solo posts, and the
-          most social minute of the day never appears as one shared moment.
-        </Prose>
-        <Stats
-          items={[
-            { figure: "40M", label: "Monthly users in 2025, down from a 73M peak" },
-            { figure: "+12%", label: "Daily users in 2025, while downloads fell" },
+    <Compact>
+      <main>
+        <CaseStudyHero
+          kicker="Case study · BeReal feature concept"
+          title="Real Together"
+          lede="Turning a tag into proof. When a friend you tagged posts their own BeReal in the same window, your two posts become one card."
+          meta={[
+            ["My role", "Product Management Extern"],
+            ["Timeline", "Fall 2026"],
+            ["Tools", "Figma, Canva, HTML, CSS, JavaScript"],
+          ]}
+          links={[
+            { label: "Try the prototype", href: PROTOTYPE },
+            { label: "Figma flow map", href: FIGMA },
           ]}
         />
-        <Callout label="The constraint">
-          BeReal has to grow without the addiction loops every competitor uses. Any feature that adds a new push, a
-          streak or a badge is fighting the brand.
-        </Callout>
-      </Section>
 
-      <Section heading="The tag is the invitation. Their post is the acceptance.">
-        <Prose>
-          No new permission, and no new notification anywhere in the flow. Only three things in the entire flow are
-          new.
-        </Prose>
-        <Frames items={flow} />
-      </Section>
-
-      <Section heading="Try it yourself">
-        <Prose>You're sam. Tap demo controls to decide what your friends do.</Prose>
-        <LivePrototype src={PROTOTYPE} title="Real Together prototype" caption="The live prototype" />
-      </Section>
-
-      <Section heading="Four decisions">
-        <CardGrid items={decisions} />
-      </Section>
-
-      <Section heading="The failure state got the most attention">
-        <Prose>
-          The incomplete frame is the most common outcome, not an edge case. So the failure copy is the screen that
-          decides whether the feature feels generous or nagging.
-        </Prose>
-        <Callout label="The failure copy">"no one you tagged posted this time. your bereal is still up."</Callout>
-        <Prose>
-          No retry. No reminder. And because a late post still stitches, your BeReal can quietly become a together
-          hours after you closed the app.
-        </Prose>
-        <Frames items={states} />
-      </Section>
-
-      <Section heading="Then I put it in front of people">
-        <Prose>A 6-person focus group and 9 anonymous survey responses. Small, so I read it as direction, not proof.</Prose>
-        <Stats
-          items={[
-            { figure: "5 of 9", label: "Would post that day if a quiet friend tagged them" },
-            { figure: "7 of 9", label: "Found nobody posting a bit disappointing, but okay" },
-          ]}
-        />
-        <CardGrid items={quotes} />
-        <div className="mt-10">
+        <Section heading="A tag is a one-way caption">
           <Prose>
-            The weak spot was clarity. One participant thought the app had merged the photos on its own: "Who decided
-            it would look like this?" Both people had chosen to post, and that wasn't obvious from the screen alone.
+            Nothing confirms the friend was actually there. Four friends at one table produce four solo posts, and the
+            most social minute of the day never appears as one shared moment.
+          </Prose>
+          <Stats
+            items={[
+              { figure: "40M", label: "Monthly users in 2025, down from a 73M peak" },
+              { figure: "+12%", label: "Daily users in 2025, while downloads fell" },
+            ]}
+          />
+          <Callout label="The constraint">
+            BeReal has to grow without the addiction loops every competitor uses. Any feature that adds a new push, a
+            streak or a badge is fighting the brand.
+          </Callout>
+        </Section>
+
+        <Section heading="The tag is the invitation. Their post is the acceptance.">
+          <Prose>
+            No new permission, and no new notification anywhere in the flow. Only three things in the entire flow are
+            new.
+          </Prose>
+          <Frames items={flow} />
+        </Section>
+
+        <Section heading="Try it yourself">
+          {/* Centred with the prototype under it, so the instruction and the
+              thing it describes read as one unit. */}
+          <p className="text-[15px] sm:text-base text-foreground text-center mb-2" style={{ fontWeight: 300 }}>
+            You're sam. Tap demo controls to decide what your friends do.
+          </p>
+          <LivePrototype src={`${PROTOTYPE}?embed`} title="Real Together prototype" caption="The live prototype" />
+        </Section>
+
+        <Section heading="How it ranked">
+          <ComparisonTable
+            headings={["Idea", "Reach", "Impact", "Confidence", "Effort", "RICE"]}
+            rows={rice}
+            highlight="Real Together v1"
+            numeric
+          />
+          <div className="mt-10">
+            <Prose>
+              The more people I talked to, the more I heard the same thing: they used the app, then fell off after
+              2022. So the goal was to bring back users, not to improve the app for the regulars, because most people
+              fall off.
+            </Prose>
+            <Prose>
+              Real Break and Real Note scored higher, but both protect a streak, which only matters to people still
+              posting.
+            </Prose>
+            <Prose>Cutting Bluetooth took the score from 1.5 to 4.2.</Prose>
+          </div>
+        </Section>
+
+        <Section heading="Four decisions">
+          <CardGrid items={decisions} />
+        </Section>
+        <Section heading="Then I put it in front of people">
+          <Prose>A 6-person focus group and 9 anonymous survey responses. Small, so I read it as direction, not proof.</Prose>
+          <Stats
+            items={[
+              { figure: "5 of 9", label: "Would post that day if a quiet friend tagged them" },
+              { figure: "7 of 9", label: "Found nobody posting a bit disappointing" },
+            ]}
+          />
+          <CardGrid items={quotes} />
+          <div className="mt-10">
+            <Prose>
+              The weak spot was clarity. One participant thought the app had merged the photos on its own: "Who decided
+              it would look like this?" Both people had chosen to post, and that wasn't obvious from the screen alone.
+            </Prose>
+            <Prose>
+              One participant asked for a remind button. Another said a reminder would make them turn notifications off
+              entirely. That is decision four, said out loud.
+            </Prose>
+            <Prose>
+              People didn't like the "no one you tagged posted" screen. It left them feeling cornered, and like their
+              friends didn't care.
+            </Prose>
+          </div>
+          <Frames items={rejected} />
+        </Section>
+
+        <Section heading="What I would change">
+          <Prose>
+            Remove the "no one you tagged posted" screen. In testing, people said it felt as bad as a friend not liking
+            your post.
           </Prose>
           <Prose>
-            One participant asked for a remind button. Another said a reminder would make them turn notifications off
-            entirely. That is decision four, said out loud.
+            Let people choose the together card's layout. The split screen confused some people, so the card should
+            offer a few layouts and let each person pick their own.
           </Prose>
-        </div>
-      </Section>
+        </Section>
 
-      <Section heading="What I would change">
-        <Prose>
-          The together card has to show that both people chose to post. Testing found that, and it is the first thing
-          I would fix.
-        </Prose>
-        <Prose>
-          I would define the posting window precisely. I never wrote down when the window closes, and drawing the
-          screens is what exposed the gap.
-        </Prose>
-      </Section>
-
-      <CaseStudyFoot nextLabel="Next: Schedaddle" nextTo="/work/schedaddle" />
-    </main>
+        <CaseStudyFoot nextLabel="Next: Schedaddle" nextTo="/work/schedaddle" />
+      </main>
+    </Compact>
   );
 }

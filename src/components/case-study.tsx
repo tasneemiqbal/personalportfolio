@@ -1,3 +1,4 @@
+import { createContext, useContext } from "react";
 import { motion } from "motion/react";
 import { Link } from "react-router";
 
@@ -5,6 +6,18 @@ export const BARLOW_CONDENSED: React.CSSProperties = { fontFamily: "'Barlow Cond
 export const MONO: React.CSSProperties = { fontFamily: "'DM Mono', monospace" };
 
 /** Shared shell for the case study pages: hero, sections, and the footer nav. */
+
+/**
+ * A quieter type scale a page can opt into by wrapping itself in
+ * <Compact>. The default sizes were set for long-form reading; a short case
+ * study set at those sizes shouts, so each size below steps down one notch
+ * rather than shrinking everything by one ratio.
+ */
+const CompactContext = createContext(false);
+export function Compact({ children }: { children: React.ReactNode }) {
+  return <CompactContext.Provider value={true}>{children}</CompactContext.Provider>;
+}
+const useCompact = () => useContext(CompactContext);
 
 export function CaseStudyHero({
   kicker,
@@ -19,6 +32,7 @@ export function CaseStudyHero({
   meta: [string, string][];
   links: { label: string; href: string }[];
 }) {
+  const compact = useCompact();
   return (
     <header className="px-5 sm:px-8 pt-28 sm:pt-32 pb-16">
       <Link
@@ -38,13 +52,13 @@ export function CaseStudyHero({
           {kicker}
         </p>
         <h1
-          className="text-[clamp(56px,11vw,150px)] font-bold uppercase leading-[0.9] tracking-tight mb-8"
+          className={`${compact ? "text-[clamp(48px,7.5vw,104px)] mb-6" : "text-[clamp(56px,11vw,150px)] mb-8"} font-bold uppercase leading-[0.9] tracking-tight`}
           style={BARLOW_CONDENSED}
         >
           {title}
         </h1>
         <p
-          className="text-xl sm:text-2xl leading-snug text-foreground max-w-3xl mb-14"
+          className={`${compact ? "text-lg sm:text-xl max-w-2xl mb-12" : "text-xl sm:text-2xl max-w-3xl mb-14"} leading-snug text-foreground`}
           style={{ fontWeight: 300 }}
         >
           {lede}
@@ -94,10 +108,11 @@ export function Section({
   heading: string;
   children: React.ReactNode;
 }) {
+  const compact = useCompact();
   return (
-    <section className="px-5 sm:px-8 py-16 border-t border-border">
+    <section className={`px-5 sm:px-8 ${compact ? "py-12" : "py-16"} border-t border-border`}>
       <h2
-        className="text-[clamp(30px,5vw,58px)] font-bold uppercase leading-[0.95] tracking-tight mb-8 max-w-4xl text-balance"
+        className={`${compact ? "text-[clamp(26px,3.4vw,40px)] mb-6" : "text-[clamp(30px,5vw,58px)] mb-8"} font-bold uppercase leading-[0.95] tracking-tight max-w-4xl text-balance`}
         style={BARLOW_CONDENSED}
       >
         {heading}
@@ -108,19 +123,27 @@ export function Section({
 }
 
 export function Prose({ children }: { children: React.ReactNode }) {
+  const compact = useCompact();
   return (
-    <p className="text-base sm:text-lg text-foreground leading-relaxed max-w-3xl mb-5" style={{ fontWeight: 300 }}>
+    <p
+      className={`${compact ? "text-[15px] sm:text-base max-w-2xl mb-4" : "text-base sm:text-lg max-w-3xl mb-5"} text-foreground leading-relaxed`}
+      style={{ fontWeight: 300 }}
+    >
       {children}
     </p>
   );
 }
 
 export function CardGrid({ items }: { items: { title: string; text: string }[] }) {
+  const compact = useCompact();
   return (
     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-px bg-border border border-border mt-8">
       {items.map((c) => (
         <div key={c.title} className="bg-background p-6 min-h-[128px]">
-          <h3 className="text-xl font-bold uppercase tracking-tight leading-none mb-3" style={BARLOW_CONDENSED}>
+          <h3
+            className={`${compact ? "text-lg" : "text-xl"} font-bold uppercase tracking-tight leading-none mb-3`}
+            style={BARLOW_CONDENSED}
+          >
             {c.title}
           </h3>
           <p className="text-sm text-foreground leading-relaxed" style={{ fontWeight: 300 }}>
@@ -133,12 +156,16 @@ export function CardGrid({ items }: { items: { title: string; text: string }[] }
 }
 
 export function Callout({ label, children }: { label: string; children: React.ReactNode }) {
+  const compact = useCompact();
   return (
     <div className="border-l-2 border-foreground pl-6 sm:pl-8 py-2 my-8 max-w-3xl">
       <p className="text-xs uppercase tracking-[0.3em] text-foreground/80 mb-3" style={MONO}>
         {label}
       </p>
-      <p className="text-lg sm:text-xl text-foreground leading-relaxed" style={{ fontWeight: 300 }}>
+      <p
+        className={`${compact ? "text-base sm:text-lg" : "text-lg sm:text-xl"} text-foreground leading-relaxed`}
+        style={{ fontWeight: 300 }}
+      >
         {children}
       </p>
     </div>
@@ -146,12 +173,13 @@ export function Callout({ label, children }: { label: string; children: React.Re
 }
 
 export function Stats({ items }: { items: { figure: string; label: string }[] }) {
+  const compact = useCompact();
   return (
     <div className="grid grid-cols-1 sm:grid-cols-2 gap-px bg-border border border-border my-8 max-w-2xl">
       {items.map((s) => (
         <div key={s.label} className="bg-background p-8">
           <div
-            className="text-[clamp(44px,7vw,76px)] font-bold uppercase leading-none tracking-tight mb-3 text-brand"
+            className={`${compact ? "text-[clamp(36px,4.6vw,56px)]" : "text-[clamp(44px,7vw,76px)]"} font-bold uppercase leading-none tracking-tight mb-3 text-brand`}
             style={BARLOW_CONDENSED}
           >
             {s.figure}
@@ -174,19 +202,27 @@ export function Stats({ items }: { items: { figure: string; label: string }[] })
 export function ComparisonTable({
   headings,
   rows,
+  highlight,
+  numeric = false,
 }: {
   headings: string[];
   rows: string[][];
+  // First cell of the one row to mark as the choice, in --brand.
+  highlight?: string;
+  // A table of short figures: drop the minimum width and tighten the cells so
+  // every column, the result column above all, fits on a phone unscrolled.
+  numeric?: boolean;
 }) {
+  const pad = numeric ? "px-2 py-3 sm:p-4" : "p-4";
   return (
     <div className="overflow-x-auto border border-border mt-8">
-      <table className="w-full min-w-[720px] border-collapse text-left">
+      <table className={`w-full ${numeric ? "" : "min-w-[720px]"} border-collapse text-left`}>
         <thead>
           <tr className="border-b border-border">
             {headings.map((h) => (
               <th
                 key={h}
-                className="p-4 text-xs uppercase tracking-[0.2em] text-foreground/80 font-normal align-bottom"
+                className={`${pad} ${numeric ? "text-[9px] sm:text-xs tracking-[0.08em] sm:tracking-[0.2em]" : "text-xs tracking-[0.2em]"} uppercase text-foreground/80 font-normal align-bottom`}
                 style={MONO}
               >
                 {h}
@@ -195,12 +231,20 @@ export function ComparisonTable({
           </tr>
         </thead>
         <tbody>
-          {rows.map((cells) => (
-            <tr key={cells[0]} className="border-b border-border last:border-none align-top">
+          {rows.map((cells) => {
+            const picked = cells[0] === highlight;
+            return (
+            <tr
+              key={cells[0]}
+              className={`border-b border-border last:border-none align-top ${picked ? "bg-brand/10" : ""}`}
+            >
               {cells.map((cell, i) => {
                 if (i === 0) {
                   return (
-                    <td key={i} className="p-4 text-sm text-foreground whitespace-nowrap">
+                    <td
+                      key={i}
+                      className={`${pad} ${numeric ? "text-xs sm:text-sm sm:whitespace-nowrap" : "text-sm whitespace-nowrap"} ${picked ? "text-brand font-medium" : "text-foreground"}`}
+                    >
                       {cell}
                     </td>
                   );
@@ -209,15 +253,16 @@ export function ComparisonTable({
                 return (
                   <td
                     key={i}
-                    className={`p-4 text-sm ${last ? "text-foreground" : "text-foreground/80"}`}
-                    style={{ fontWeight: 300 }}
+                    className={`${pad} ${numeric ? "text-xs sm:text-sm" : "text-sm"} ${picked ? "text-brand" : last ? "text-foreground" : "text-foreground/80"}`}
+                    style={{ fontWeight: picked ? 500 : 300 }}
                   >
                     {cell}
                   </td>
                 );
               })}
             </tr>
-          ))}
+            );
+          })}
         </tbody>
       </table>
     </div>
@@ -300,19 +345,21 @@ export function Phone({ src, alt }: { src: string; alt: string }) {
 /**
  * The hosted prototype, live and clickable. Below 760px wide it draws its own
  * phone and puts its demo controls in a button underneath, so the frame is
- * sized to that layout rather than wrapped in a second bezel. The screens
+ * sized to that layout rather than wrapped in a second bezel. Pass the URL
+ * with ?embed and the prototype drops its own page background, so the phone
+ * and its button sit straight on the cream with no box around them. The screens
  * around it are static figures, so the page still reads if the other origin
  * is down.
  */
 export function LivePrototype({ src, title, caption }: { src: string; title: string; caption: string }) {
   return (
-    <figure className="my-10 w-full max-w-[360px]">
+    <figure className="my-10 mx-auto w-full max-w-[360px]">
       <iframe
         src={src}
         title={title}
         loading="lazy"
-        className="block w-full border border-border bg-[#F7F6F3]"
-        style={{ aspectRatio: "360 / 780", borderRadius: "2px" }}
+        className="block w-full bg-transparent"
+        style={{ aspectRatio: "360 / 780", border: 0, colorScheme: "normal" }}
       />
       <figcaption className="text-xs uppercase tracking-[0.2em] text-foreground/80 mt-4 leading-relaxed" style={MONO}>
         {caption}
@@ -322,16 +369,18 @@ export function LivePrototype({ src, title, caption }: { src: string; title: str
 }
 
 /**
- * Phones in flow order: four across on desktop, two on a phone, at a size
- * where the copy on each screen is still legible.
+ * Phones in flow order, centred on the page. Each phone keeps one width
+ * whether there are two of them or four, so a short row sits in the middle
+ * instead of hugging the left edge with empty space beside it. Four across
+ * on desktop, two on a phone.
  */
 export function Frames({ items }: { items: { src: string; alt: string; caption: string }[] }) {
   return (
-    <div className="grid grid-cols-2 md:grid-cols-4 gap-x-5 sm:gap-x-8 gap-y-10 max-w-5xl my-10">
+    <div className="flex flex-wrap justify-center gap-x-5 sm:gap-x-8 gap-y-10 max-w-5xl mx-auto my-10">
       {items.map((f) => (
-        <figure key={f.caption}>
+        <figure key={f.caption} className="w-[calc(50%-10px)] sm:w-[calc(50%-16px)] md:w-[220px]">
           <Phone src={f.src} alt={f.alt} />
-          <figcaption className="text-xs uppercase tracking-[0.2em] text-foreground/80 mt-4 leading-relaxed" style={MONO}>
+          <figcaption className="text-xs uppercase tracking-[0.2em] text-foreground/80 mt-4 leading-relaxed text-center" style={MONO}>
             {f.caption}
           </figcaption>
         </figure>
