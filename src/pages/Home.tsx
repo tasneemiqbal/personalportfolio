@@ -2,9 +2,13 @@ import { Link } from "react-router";
 import { motion, useReducedMotion } from "motion/react";
 
 import schedaddleImg from "../assets/schedaddle.png";
-import digImg from "../assets/dig-home.jpg";
-import pennypalImg from "../assets/pennypal-dashboard.jpg";
+// A recording of the live site, not the redesign mockup: the homepage, the
+// Categories panel, then a category page, as a visitor would move through it.
+import digWalkthrough from "../assets/dig-walkthrough.mp4";
+import digPoster from "../assets/dig-walkthrough-poster.jpg";
 import { TogetherPhone } from "../components/together-phone";
+import scoutWalkthrough from "../assets/used-car-scout/walkthrough.mp4";
+import scoutPoster from "../assets/used-car-scout/walkthrough-poster.jpg";
 
 const BARLOW_CONDENSED: React.CSSProperties = { fontFamily: "'Barlow Condensed', sans-serif" };
 const MONO: React.CSSProperties = { fontFamily: "'DM Mono', monospace" };
@@ -23,7 +27,7 @@ const IQBAL_OPTICAL: React.CSSProperties = { ...BARLOW_CONDENSED, marginLeft: "-
 // year, so the card and the page never disagree about what the work was.
 //
 // Each panel takes a pale tint from its own product (DIG's apricot,
-// Schedaddle's green cells, PennyPal's navy) so the grid reads as four
+// Schedaddle's green cells, Scout's coral) so the grid reads as four
 // different things before a word of it is read. The tints stay this pale so
 // the ink footer is still the only saturated field on the page.
 type Project = {
@@ -35,11 +39,23 @@ type Project = {
   image?: string;
   imageAlt?: string;
   phone?: boolean;
+  // A silent looping walkthrough in place of a still. Shown as its poster
+  // frame for anyone who has asked for reduced motion.
+  video?: { src: string; poster: string };
 };
 
 const projects: Project[] = [
   {
-    title: "Real Together",
+    title: "Lovable SheBuilds - Used Car Scout",
+    outcome: "A used-car checker, built solo in 30 hours",
+    tags: ["2026"],
+    tint: "#F2DDD8",
+    video: { src: scoutWalkthrough, poster: scoutPoster },
+    imageAlt: "A walkthrough of Used Car Scout: the home page, Scout's report on a Nissan Altima, and Ask Scout",
+    to: "/work/used-car-scout",
+  },
+  {
+    title: "BeReal - Real Together",
     outcome: "A BeReal feature with zero new notifications",
     tags: ["Feature concept", "2026"],
     tint: "#E4E0EC",
@@ -58,26 +74,35 @@ const projects: Project[] = [
     to: "/work/schedaddle",
   },
   {
-    title: "DIG Magazine",
+    title: "Beach Media - DIG Magazine",
     outcome: "Category nav from two levels to one",
     tags: ["Web redesign", "2026"],
     tint: "#F3DFC4",
-    image: digImg,
-    imageAlt: "The redesigned DIG Magazine homepage",
+    video: { src: digWalkthrough, poster: digPoster },
+    imageAlt: "Moving through the DIG Magazine site: the homepage, the Categories panel, then the Fashion page",
     to: "/work/dig",
-  },
-  {
-    title: "PennyPal",
-    outcome: "Four of five brief features cut to ship",
-    tags: ["Product and build", "2025"],
-    tint: "#DAE0EA",
-    image: pennypalImg,
-    imageAlt: "The PennyPal budgeting dashboard",
-    to: "/work/pennypal",
   },
 ];
 
 const EASE = [0.23, 1, 0.32, 1] as const;
+
+function LoopVideo({ src, poster, label }: { src: string; poster: string; label?: string }) {
+  const reduced = useReducedMotion();
+  return (
+    <video
+      src={src}
+      poster={poster}
+      autoPlay={!reduced}
+      muted
+      loop
+      playsInline
+      preload="metadata"
+      aria-label={label}
+      className="block max-w-full max-h-full w-auto h-auto shadow-[0_0_0_1px_rgba(0,0,0,0.08),0_12px_32px_-12px_rgba(0,0,0,0.25)]"
+      style={{ borderRadius: "4px" }}
+    />
+  );
+}
 
 function ProjectCard({ project }: { project: Project }) {
   // The whole screenshot always shows: it is fitted inside the panel with a
@@ -97,6 +122,10 @@ function ProjectCard({ project }: { project: Project }) {
           {project.phone ? (
             <div className={`w-[33%] ${lift}`}>
               <TogetherPhone />
+            </div>
+          ) : project.video ? (
+            <div className={`max-w-full max-h-full flex ${lift}`}>
+              <LoopVideo src={project.video.src} poster={project.video.poster} label={project.imageAlt} />
             </div>
           ) : (
             <img

@@ -15,7 +15,7 @@ import {
 } from "../components/case-study";
 
 import menuImg from "../assets/dig-menu.jpg";
-import homeImg from "../assets/dig-home.jpg";
+import homeImg from "../assets/dig-home-live.jpg";
 import sectionsImg from "../assets/dig-sections.jpg";
 import categoryImg from "../assets/dig-category.jpg";
 import oldNav1 from "../assets/dig-old-nav-1.jpg";
@@ -216,7 +216,7 @@ export function Dig() {
       <main>
         <CaseStudyHero
           kicker="Case study · Web redesign"
-          title="DIG Magazine"
+          title="Beach Media - DIG Magazine"
           lede="Led the redesign of the student magazine site, making content faster to reach and giving it a bold, color-forward identity that matches how its readers actually want to read."
           meta={[
             ["My role", "Product & engineering lead"],
@@ -247,7 +247,7 @@ export function Dig() {
             />
             <Figure
               src={homeImg}
-              alt="The redesigned DIG Magazine homepage"
+              alt="The live DIG Magazine homepage: the headline over a full-width photo, beside the Fall 2026 issue cover"
               caption="The redesigned homepage"
             />
           </Gallery>
@@ -398,8 +398,8 @@ export function Dig() {
 
         <CaseStudyFoot
           text="More product thinking next door."
-          nextLabel="Next: PennyPal"
-          nextTo="/work/pennypal"
+          nextLabel="Next: Used Car Scout"
+          nextTo="/work/used-car-scout"
         />
       </main>
     </Compact>

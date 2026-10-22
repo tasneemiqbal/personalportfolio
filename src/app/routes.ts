@@ -4,8 +4,8 @@ import { Home } from "../pages/Home";
 import { About } from "../pages/About";
 import { Schedaddle } from "../pages/Schedaddle";
 import { Dig } from "../pages/Dig";
-import { PennyPal } from "../pages/PennyPal";
 import { RealTogether } from "../pages/RealTogether";
+import { UsedCarScout } from "../pages/UsedCarScout";
 import { NotFound } from "../pages/NotFound";
 
 export const router = createBrowserRouter(
@@ -18,8 +18,8 @@ export const router = createBrowserRouter(
         { path: "about", Component: About },
         { path: "work/schedaddle", Component: Schedaddle },
         { path: "work/dig", Component: Dig },
-        { path: "work/pennypal", Component: PennyPal },
         { path: "work/real-together", Component: RealTogether },
+        { path: "work/used-car-scout", Component: UsedCarScout },
         // Inside Root so a wrong URL still gets the nav and the footer.
         { path: "*", Component: NotFound },
       ],

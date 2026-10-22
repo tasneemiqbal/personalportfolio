@@ -54,7 +54,7 @@ export function CaseStudyHero({
           {kicker}
         </p>
         <h1
-          className={`${compact ? "text-[clamp(48px,7.5vw,104px)] mb-6" : "text-[clamp(56px,11vw,150px)] mb-8"} font-bold uppercase leading-[0.9] tracking-tight`}
+          className={`${compact ? "text-[clamp(48px,7.5vw,104px)] mb-6 font-normal" : "text-[clamp(56px,11vw,150px)] mb-8 font-bold"} uppercase leading-[0.9] tracking-tight`}
           style={BARLOW_CONDENSED}
         >
           {title}
@@ -176,12 +176,24 @@ export function Callout({ label, children }: { label: string; children: React.Re
 
 export function Stats({ items }: { items: { figure: string; label: string }[] }) {
   const compact = useCompact();
+  // Three figures get three columns; two columns would leave an empty
+  // hairline cell beside the third. A third column is narrower, so its
+  // figures step down a size and never wrap: "2 languages" should read as
+  // one figure, not two lines.
+  const three = items.length === 3;
+  const size = three
+    ? "text-[clamp(30px,3.4vw,44px)] whitespace-nowrap"
+    : compact
+      ? "text-[clamp(36px,4.6vw,56px)]"
+      : "text-[clamp(44px,7vw,76px)]";
   return (
-    <div className="grid grid-cols-1 sm:grid-cols-2 gap-px bg-border border border-border my-8 max-w-2xl">
+    <div
+      className={`grid grid-cols-1 ${three ? "sm:grid-cols-3 max-w-4xl" : "sm:grid-cols-2 max-w-2xl"} gap-px bg-border border border-border my-8`}
+    >
       {items.map((s) => (
-        <div key={s.label} className="bg-background p-8">
+        <div key={s.label} className={`bg-background ${three ? "p-6 sm:p-7" : "p-8"}`}>
           <div
-            className={`${compact ? "text-[clamp(36px,4.6vw,56px)]" : "text-[clamp(44px,7vw,76px)]"} font-bold uppercase leading-none tracking-tight mb-3 text-brand`}
+            className={`${size} font-bold uppercase leading-none tracking-tight mb-3 text-brand`}
             style={BARLOW_CONDENSED}
           >
             {s.figure}
@@ -304,6 +316,26 @@ export function Embed({ src, title, caption }: { src: string; title: string; cap
           className="w-full block"
           style={{ aspectRatio: "16 / 9", border: 0 }}
         />
+      </div>
+      <figcaption className="text-xs uppercase tracking-[0.2em] text-foreground/80 mt-3" style={MONO}>
+        {caption}
+      </figcaption>
+    </figure>
+  );
+}
+
+/**
+ * A video with its own controls and sound, for a product ad or demo the
+ * reader chooses to play. Nothing autoplays here: sound that starts on its
+ * own is the fastest way to lose a reader. The poster is what shows until
+ * they press play.
+ */
+export function Video({ src, poster, caption }: { src: string; poster: string; caption: string }) {
+  const compact = useCompact();
+  return (
+    <figure className={`my-8 max-w-3xl ${compact ? "mx-auto" : ""}`}>
+      <div className="overflow-hidden bg-black border border-border" style={{ borderRadius: "2px" }}>
+        <video src={src} poster={poster} controls playsInline preload="none" className="block w-full h-auto" />
       </div>
       <figcaption className="text-xs uppercase tracking-[0.2em] text-foreground/80 mt-3" style={MONO}>
         {caption}

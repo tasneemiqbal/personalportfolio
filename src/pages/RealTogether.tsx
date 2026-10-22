@@ -103,7 +103,7 @@ export function RealTogether() {
       <main>
         <CaseStudyHero
           kicker="Case study · BeReal feature concept"
-          title="Real Together"
+          title="BeReal - Real Together"
           lede="Turning a tag into proof. When a friend you tagged posts their own BeReal in the same window, your two posts become one card."
           meta={[
             ["My role", "Product Management Extern"],

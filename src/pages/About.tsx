@@ -26,10 +26,10 @@ const stagger = {
 const principles = [
   {
     title: "Cut scope to ship",
-    text: "PennyPal, four of five features cut.",
-    to: "/work/pennypal",
-    project: "PennyPal",
-    tint: "#DAE0EA",
+    text: "Used Car Scout, accounts, link reading and Carfax-style history cut to ship in 30 hours.",
+    to: "/work/used-car-scout",
+    project: "Used Car Scout",
+    tint: "#F2DDD8",
   },
   {
     title: "Talk to users before building",
