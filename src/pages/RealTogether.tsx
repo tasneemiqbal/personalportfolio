@@ -201,24 +201,6 @@ export function RealTogether() {
           <Frames items={rejected} />
         </Section>
 
-        <Section heading="Then 40 people tried it">
-          <Prose>
-            BeReal's engineering team randomly assigned users for a two-week pilot of the shared card and tracked posts
-            on the backend. The group with the card averaged 9 posts per user. The group without it averaged 7.
-          </Prose>
-          <Stats
-            items={[
-              { figure: "9 vs 7", label: "Average posts per user, with the shared card and without" },
-              { figure: "+29%", label: "More posts per user than the group without it" },
-            ]}
-          />
-          <Prose>
-            Random assignment helps, but 40 users over two weeks is too small to be conclusive. It doesn't show whether
-            the effect lasts, or whether posting together adds pressure. Next I'd run a longer, larger comparison and
-            ask whether it felt fun or like an obligation.
-          </Prose>
-        </Section>
-
         <Section heading="What I would change">
           <Prose>
             Remove the "no one you tagged posted" screen. In testing, people said it felt as bad as a friend not liking
