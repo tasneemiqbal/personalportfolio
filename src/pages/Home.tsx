@@ -1,7 +1,8 @@
 import { Link } from "react-router";
 import { motion, useReducedMotion } from "motion/react";
 
-import schedaddleImg from "../assets/schedaddle.png";
+import schedaddleWalkthrough from "../assets/schedaddle-walkthrough.mp4";
+import schedaddlePoster from "../assets/schedaddle-walkthrough-poster.jpg";
 // A recording of the live site, not the redesign mockup: the homepage, the
 // Categories panel, then a category page, as a visitor would move through it.
 import digWalkthrough from "../assets/dig-walkthrough.mp4";
@@ -66,11 +67,11 @@ const projects: Project[] = [
   },
   {
     title: "Schedaddle",
-    outcome: "Building it end to end, from interviews to launch",
-    tags: ["In progress", "2026"],
+    outcome: "A scheduling app, from 18 interviews to a live app",
+    tags: ["Launched", "2026"],
     tint: "#DCEBDF",
-    image: schedaddleImg,
-    imageAlt: "Schedaddle Figma prototype screens",
+    video: { src: schedaddleWalkthrough, poster: schedaddlePoster },
+    imageAlt: "Filling in the Schedaddle home page: naming an event, then dragging across the week to mark free times",
     to: "/work/schedaddle",
   },
   {

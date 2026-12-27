@@ -10,6 +10,7 @@ import {
   Gallery,
   Prose,
   Section,
+  Stats,
   Video,
 } from "../components/case-study";
 
@@ -64,7 +65,6 @@ const decisions = [
 ];
 
 const cuts: [string, string][] = [
-  ["Reading Facebook and Craigslist links", "Pasting or a screenshot works for any listing"],
   ["Accounts", "No sign-up means a report in under 30 seconds"],
   ["Carfax-style history", "Paid data; NHTSA's records are free and real"],
   ["Voice and a native app", "30 hours; the web works on the phone she brings to the viewing"],
@@ -200,6 +200,27 @@ export function UsedCarScout() {
           <CardGrid items={decisions} />
         </Section>
 
+        <Section heading="What changed once people used it">
+          <Prose>
+            56 people used it in the first month. An early version imported listings by link, and only 60% of listing
+            checks were finished. I replaced links with pasted text and screenshots, and completion rose to 85%.
+          </Prose>
+          <Stats
+            items={[
+              { figure: "56", label: "Users in the first month" },
+              { figure: "60% to 85%", label: "Listing checks finished, after replacing link imports" },
+            ]}
+          />
+          <Prose>
+            People also told me they were worried about aggressive sellers. That's why practice mode lets you choose a
+            friendly or a pushy one.
+          </Prose>
+          <Prose>
+            These numbers show people using the app, not whether they bought a better car. I don't have a controlled way
+            to measure that yet.
+          </Prose>
+        </Section>
+
         <Section heading="What I cut">
           <ComparisonTable headings={["Cut", "Why"]} rows={cuts} />
         </Section>
@@ -207,7 +228,8 @@ export function UsedCarScout() {
         <Section heading="What's next">
           <Prose>
             Expand translation so more first-time buyers can use Scout in their own language, and test it with a
-            wider group of real buyers.
+            wider group of real buyers. I'd also ask people after a chat whether they feel ready to talk to a seller,
+            because that's the outcome I care about most.
           </Prose>
         </Section>
 

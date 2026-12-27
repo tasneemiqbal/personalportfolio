@@ -26,14 +26,14 @@ const stagger = {
 const principles = [
   {
     title: "Cut scope to ship",
-    text: "Used Car Scout, accounts, link reading and Carfax-style history cut to ship in 30 hours.",
+    text: "Used Car Scout, accounts and Carfax-style history cut to ship in 30 hours.",
     to: "/work/used-car-scout",
     project: "Used Car Scout",
     tint: "#F2DDD8",
   },
   {
     title: "Talk to users before building",
-    text: "Schedaddle's interviews.",
+    text: "Schedaddle's 18 interviews, which cut the chat feature we planned to build.",
     to: "/work/schedaddle",
     project: "Schedaddle",
     tint: "#DCEBDF",
@@ -56,6 +56,8 @@ const principles = [
 
 // Her wording, character for character, most recent first.
 const experience = [
+  { role: "Product Manager @ Develop For Good", when: "2026-present" },
+  { role: "Product Lead, Schedaddle", when: "2026" },
   { role: "Product Management Extern @ BeReal", when: "2026" },
   { role: "Product Manager, Lovable SheBuilds", when: "2026" },
   { role: "Technical Product Management Intern @ Beach Media", when: "2025-2026" },
@@ -73,7 +75,7 @@ const skills = [
       "MVP Scoping",
     ],
   ],
-  ["Programming", ["Python", "JavaScript", "C++", "Kotlin", "HTML", "CSS"]],
+  ["Programming", ["Python", "SQL", "JavaScript", "TypeScript", "C++", "Kotlin", "HTML", "CSS"]],
   [
     "Tools",
     [
@@ -170,8 +172,11 @@ export function About() {
 
             <div className="space-y-5 text-base text-foreground leading-relaxed">
               <motion.p variants={stagger.item} style={{ fontWeight: 300 }}>
-                I'm currently an extern at BeReal. Before that I was a Technical Product Management
-                Intern @ Beach Media, where I owned the three sites behind{" "}
+                I'm a Product Manager at Develop For Good, leading three engineers and three designers
+                through a website migration. I also led product on{" "}
+                <PubLink href="https://schedaddle-smoky.vercel.app/">Schedaddle</PubLink>, a scheduling app
+                that's now live. Before that I was a Product Management Extern at BeReal and a Technical Product
+                Management Intern @ Beach Media, where I owned the three sites behind{" "}
                 <PubLink href="https://lbcurrent.com/">Long Beach Current</PubLink>,{" "}
                 <PubLink href="https://www.digmaglb.com/">DIG Magazine</PubLink>, and{" "}
                 <PubLink href="https://www.enyelb.com/">ENYE</PubLink>: figuring out what was slowing

@@ -5,63 +5,39 @@ import {
   Compact,
   CaseStudyHero,
   ComparisonTable,
-  Embed,
   Figure,
   Gallery,
   Prose,
   Section,
+  Stats,
 } from "../components/case-study";
 
-import flowImg from "../assets/sched-flow.png";
-import landingImg from "../assets/sched-landing.png";
-import dashboardImg from "../assets/sched-dashboard.png";
-import availabilityInputImg from "../assets/sched-availability-input.png";
-import resultsImg from "../assets/sched-results.png";
-import availabilityOverviewImg from "../assets/sched-availability-overview.png";
-import scheduleImg from "../assets/sched-schedule.png";
-import swapImg from "../assets/sched-swap.png";
-import announcementsImg from "../assets/sched-announcements.png";
-import composeImg from "../assets/sched-compose.png";
-import teamsImg from "../assets/sched-teams.png";
-import createTeamImg from "../assets/sched-create-team.png";
-import joinTeamImg from "../assets/sched-join-team.png";
+// Captured from the live app's public demo team, so the page shows what a
+// reader finds when they open it.
+import landingImg from "../assets/schedaddle-app-landing.jpg";
+import editImg from "../assets/schedaddle-app-edit.jpg";
+import pollImg from "../assets/schedaddle-app-newpoll.jpg";
+import swapImg from "../assets/schedaddle-app-swap.jpg";
+import weekImg from "../assets/schedaddle-app-myweek.jpg";
+import bookImg from "../assets/schedaddle-app-book.jpg";
+import teamsImg from "../assets/schedaddle-app-teams.jpg";
+
+const APP = "https://schedaddle-smoky.vercel.app/";
+const FIGMA = "https://www.figma.com/design/fGiV23UznJOeMfHrsKR7J2/Schedaddle---Web-App-Design";
 
 const findings = [
-  { title: "Constant changes", text: "Every change means another round of manual updates." },
-  { title: "Fragmented tools", text: "Availability in When2Meet, schedules in Sheets, updates in Discord." },
-  { title: "Manual comms", text: "Updates get buried in message threads." },
-  {
-    title: "Priced for teams of five",
-    text: "Every option they'd tried was built for a company, not a club.",
-  },
+  { title: "Double entry", text: "The same availability gets typed into more than one tool. It was the pain people named most." },
+  { title: "Constant changes", text: "The hard part isn't building a schedule. It's managing the changes after it's posted." },
+  { title: "Fragmented tools", text: "Spreadsheets, When2Meet, texts and paper, and no one sure which version is current." },
+  { title: "Buried updates", text: "The schedule goes in the group chat and disappears under newer messages." },
 ];
 
 const comparison: [string, string, string][] = [
-  [
-    "Dashboard",
-    "Multiple tools (Sheets, When2Meet, Teams, Discord)",
-    "Announcements, schedules, and to-dos in one place",
-  ],
-  [
-    "Availability Poll",
-    "When2Meet: limited dragging, hard to prioritize or remove people",
-    "Repeatable drag selection and the ability to prioritize specific people",
-  ],
-  [
-    "Announcements",
-    "Easily missed or lost in message threads",
-    "Centralized and organized, recent updates clearly visible",
-  ],
-  [
-    "Shift Scheduling",
-    "Manually notify people and find replacements",
-    "App identifies the gap and notifies others to fill in",
-  ],
-  [
-    "Creating Teams",
-    "Teams created across different messaging platforms",
-    "Team creation and management inside one app",
-  ],
+  ["Availability", "Entered again for every poll and booking", "Saved once, then used by polls and booking links"],
+  ["Polls", "Everyone counts the same", "Mark someone required and their time weighs more"],
+  ["Shift swaps", "Settled by group text", "Teammate and manager both approve, on the record"],
+  ["Announcements", "Lost in message threads", "Posts that stay put"],
+  ["Outside bookings", "Back-and-forth messages", "A public link that only offers open times"],
 ];
 
 export function Schedaddle() {
@@ -69,243 +45,138 @@ export function Schedaddle() {
     <Compact>
       <main>
         <CaseStudyHero
-          kicker="Case study"
+          kicker="Case study · Live web app"
           title="Schedaddle"
-          lede="One lightweight platform that unifies availability polling, scheduling, and announcements, so small teams stop juggling three tools to plan one week."
+          lede="Availability, shifts, swaps and announcements in one place, so small teams stop running their week from a group chat."
           meta={[
-            ["My role", "Product lead"],
-            ["Timeline", "January 2026 to present"],
-            ["Tools", "Figma, User Interviews"],
+            ["My role", "Product lead, team of five"],
+            ["Timeline", "January to December 2026"],
+            ["Tools", "Figma, Next.js, TypeScript, Supabase"],
           ]}
           links={[
-            {
-              label: "View Figma prototype",
-              href: "https://www.figma.com/design/fGiV23UznJOeMfHrsKR7J2/Schedaddle---Web-App-Design?node-id=1-2&t=vpP9H1s8e4xnplIQ-0",
-            },
+            { label: "Try the live app", href: APP },
+            { label: "Figma design file", href: FIGMA },
           ]}
         />
 
-        <Section heading="Coordination shouldn't take three apps">
+        <Section heading="Stop texting your team">
           <Figure
-            src={dashboardImg}
-            alt="The Schedaddle dashboard with a to-do list, a calendar, and pending responses from teammates"
-            caption="The dashboard: what you owe people, what's coming, and who hasn't replied"
-          />
+              src={landingImg}
+              alt="The live Schedaddle home page, with a week grid for creating a scheduling link without an account"
+              caption="The live home page: mark your times, copy the link, no sign-up"
+            />
           <Prose>
-            Schedaddle is a lightweight scheduling tool for small teams. Availability polling, shift scheduling and
-            announcements in one place, instead of the patchwork of When2Meet, Sheets and group chats most clubs run on.
+            Small teams already have scheduling tools. They have too many, and none of them talk to each other. Schedaddle lets a group find a time without anyone making an account, and lets a team build shifts from the availability people actually gave.
           </Prose>
           <Prose>
-            I was the product lead: I ran the interviews, co-authored the spec, and drove the Figma prototype. What
-            follows is the reasoning that got us from a vague complaint about scheduling to something we could put in
-            front of someone.
+            I led product on a five-person team and wrote code too. I built the landing page, the guest scheduling page, typed time entry, team defaults, and requests for a time when nothing is open.
           </Prose>
         </Section>
 
-        <Section heading="What the interviews told us">
+        <Section heading="What 18 interviews told us">
           <Prose>
-            We talked to three people who run recurring schedules for small teams. The tools they needed all existed.
-            None of them talked to each other.
+            We interviewed small business owners, student leaders, field operations managers and university staff.
           </Prose>
           <CardGrid items={findings} />
           <div className="mt-10">
-            <Prose>
-              Two things surprised us. First, people cared how it <em>looked</em>. "Cute" came up unprompted, and it
-              wasn't a throwaway. A tool you open every week has to be pleasant to open. We'd assumed design was the
-              part nobody would notice.
-            </Prose>
-            <Prose>
-              Second, they wanted their calendar and their availability poll in one place, and their group text left
-              exactly where it was. That second half shaped the product, and it's the opposite of what we were planning
-              to build.
-            </Prose>
-          </div>
-        </Section>
-
-        <Section heading="Fifteen screens, wired end to end">
-          <Embed
-            src="https://embed.figma.com/design/fGiV23UznJOeMfHrsKR7J2/Schedaddle---Web-App-Design?node-id=1-3&embed-host=share"
-            title="Schedaddle interactive Figma prototype"
-            caption="The prototype itself. Click through it"
-          />
           <Prose>
-            Fifteen screens, clickable end to end, split into two flows so it can be walked two ways. The public flow
-            runs a stranger from the landing page through sign-up. The logged-in flow drops you into a populated account
-            and lets you reach every feature from anywhere, which is the only way to find out whether the navigation
-            holds.
+            One warning shaped everything after it: if the tool is hard for frontline staff, they won't use it. So answering a poll takes a link and a name. That's all.
           </Prose>
-          <Gallery>
-            <Figure
-              src={flowImg}
-              alt="The Figma prototype flow view, showing fifteen connected screens across two flows"
-              caption="The wiring behind it: two flows, fifteen screens, every connection drawn"
-            />
-            <Figure
-              src={landingImg}
-              alt="The Schedaddle marketing landing page with the headline Stop texting your team, start scheduling smarter"
-              caption="The landing page had to explain the product to someone who had never heard of it"
-            />
-          </Gallery>
-          <div className="mt-10">
-            <Prose>
-              Building it as one connected prototype rather than fifteen separate mockups is what made it testable.
-              Loose frames let you defend any screen on its own. A wired prototype makes you answer where a person goes
-              next, and that's where the gaps show up.
-            </Prose>
           </div>
         </Section>
 
-        <Section heading="The availability poll is the screen everything else depends on">
-          <Prose>
-            If this screen fails, nothing downstream has data to work with. It's also the screen our interviews
-            complained about most, because it's the one everybody has already used somewhere else and disliked.
-          </Prose>
-          <Gallery>
-            <Figure
-              src={availabilityInputImg}
-              alt="The Add Availability screen with a drag-selectable week grid and a manual add-time panel"
-              caption="Filling in your own week"
-            />
-            <Figure
-              src={resultsImg}
-              alt="The group availability results screen with a green density grid and a stated best time"
-              caption="Reading the group's"
-            />
-          </Gallery>
-          <div className="mt-10">
-            <Prose>
-              Three decisions carry this pair. Drag selection is the primary input, but there's a manual add-time panel
-              next to it, because drag-select is exactly the interaction that fails on a trackpad or a touch screen and
-              leaves someone stuck with no other way in.
-            </Prose>
-            <Prose>
-              The results grid uses green density for how many people are free, then says the answer in words at the
-              bottom rather than leaving you to squint at shades: best time Tue 8a or Wed 12p, all four responders
-              available. When2Meet's contrast problem was the most repeated complaint in our interviews, and reading a
-              heat map isn't the job. Knowing when to meet is.
-            </Prose>
-            <Prose>
-              It also shows four of six responded, and names all six. A poll where you can't see who's missing is a poll
-              you have to chase in a group chat, which is the thing we were trying to stop.
-            </Prose>
-          </div>
-        </Section>
-
-        <Section heading="Chasing people is the actual job">
+        <Section heading="Enter your availability once">
           <Figure
-            src={availabilityOverviewImg}
-            alt="The availability overview with a select-people reminder panel and a response tracker"
-            caption="Select who to nudge, rather than messaging everyone again"
-          />
+              src={editImg}
+              alt="The Edit Availability screen, with a week grid to drag across and a panel for typing times by day"
+              caption="Drag across the grid, or type the times instead"
+            />
           <Prose>
-            Our interviews described the work as constant follow-up, not scheduling. So the overview is built around the
-            follow-up: tick the people who haven't answered, send a reminder, watch the tracker move between pending,
-            confirmed and scheduled. Nobody who already replied gets nudged again.
+            This is the screen everything else depends on. Your hours are saved once, then polls and booking links read the same record.
           </Prose>
           <Prose>
-            This is where "prioritize specific people" from the research turns into something concrete. In When2Meet
-            everyone counts the same and you chase in a group chat. Here the organizer can act on the four holding
-            things up without messaging the eleven who aren't.
+            Typing is a full alternative to dragging, not a backup. Drag selection shuts out anyone using a keyboard or a screen reader.
           </Prose>
         </Section>
 
-        <Section heading="A week that changes after it's already posted">
-          <Prose>
-            This was the thing the interviews kept returning to, and it's the case the schedule view had to survive.
-          </Prose>
-          <Gallery>
-            <Figure
-              src={scheduleImg}
-              alt="The weekly team schedule with a four-state colour legend"
-              caption="Four states, each labelled, not colour alone"
+        <Section heading="Some people have to be there">
+          <Figure
+              src={pollImg}
+              alt="The Create Availability Poll screen, with each teammate marked as optional"
+              caption="Set the week, the slot size, and who has to be there"
             />
+          <Prose>
+            In When2Meet, everyone counts the same. Here an organizer can mark someone as required, and their time weighs more in the result.
+          </Prose>
+        </Section>
+
+        <Section heading="A swap needs two yeses">
+          <Gallery>
             <Figure
               src={swapImg}
-              alt="The shift swap screen with a numbered three-step flow and a note to the manager"
-              caption="A swap is three steps and two confirmations"
+              alt="The Shift Swap screen, with the team schedule beside three numbered steps"
+              caption="Pick the shifts, give a reason, send for approval"
+            />
+            <Figure
+              src={weekImg}
+              alt="The My Week screen showing two shifts in the week of December 14"
+              caption="Your shifts and bookings in one week"
             />
           </Gallery>
           <div className="mt-10">
-            <Prose>
-              The schedule carries four states, scheduled, available, limited and unavailable, and every one is named
-              in the legend rather than left to colour. Green and red carrying meaning on their own would have made the
-              most important screen in the product unreadable to anyone with a colour vision deficiency.
-            </Prose>
-            <Prose>
-              Swapping is numbered in three steps down the right side, and it ends in approval rather than in a change.
-              Both the manager and the person you're swapping with have to confirm, and there's a note field for the
-              reason. The interviews were clear that the hard part of a swap isn't the calendar edit, it's getting
-              everyone to agree and having a record that they did.
-            </Prose>
+          <Prose>
+            The hard part of a swap isn't editing the calendar. It's getting everyone to agree and having a record that they did. Nothing changes until your teammate and your manager both approve.
+          </Prose>
           </div>
         </Section>
 
-        <Section heading="We cut the chat feature we came in wanting to build">
+        <Section heading="We cut the chat feature we planned to build">
           <Callout label="The decision">
-            Real-time messaging was in our original plan. The interviews killed it: people were happy with their group
-            text and had no interest in moving it. We shipped one-way announcements instead: Partiful-style,
-            persistent, searchable.
+            Messaging was in our original plan. The interviews changed that: people already had a group chat. Their
+            problem was updates getting buried in it. We built announcements instead.
           </Callout>
+          <Stats
+            items={[
+              { figure: "50 to 40", label: "Engineering days for the MVP" },
+              { figure: "20%", label: "Less development time" },
+            ]}
+          />
           <Prose>
-            It was also the cheap decision, which is worth being honest about: chat would have meant encryption,
-            moderation and notification infrastructure we had no time for. But we didn't cut it because it was
-            expensive. We cut it because nobody asked for it, and I'd have argued for cutting it even if it were free.
+            The trade-off is real: there are no two-way conversations in the app, and no read receipts. Back-and-forth stays in the chat people already use.
           </Prose>
+        </Section>
+
+        <Section heading="For people outside the team, too">
           <Gallery>
             <Figure
-              src={announcementsImg}
-              alt="The announcements feed with three persistent posts, each showing a reply count"
-              caption="Posts stay findable, replies attached"
+              src={bookImg}
+              alt="A public booking page offering four open times on December 28"
+              caption="A booking link only offers times that are open"
             />
-            <Figure
-              src={composeImg}
-              alt="The new announcement composer with title, message and a pin to top of feed option"
-              caption="Composing one, with a pin for what gets looked up again"
-            />
-          </Gallery>
-          <div className="mt-10">
-            <Prose>
-              The difference that matters is that a schedule change stays findable next week. Replies attach to the post
-              instead of pushing it up a feed, and anything people look up repeatedly can be pinned. A group text does
-              the opposite of all three.
-            </Prose>
-          </div>
-        </Section>
-
-        <Section heading="Polls and announcements need an audience">
-          <Prose>
-            Every other feature assumes a group already exists, so teams had to be cheap to make and cheap to join. One
-            person is usually in several: a work team, a project, a class.
-          </Prose>
-          <Gallery columns={3}>
             <Figure
               src={teamsImg}
-              alt="The teams screen showing three teams, a member list and team-specific activity"
-              caption="Several teams per person, each with its own activity"
-            />
-            <Figure
-              src={createTeamImg}
-              alt="The create a team modal, with only the team name required"
-              caption="Only the name is required"
-            />
-            <Figure
-              src={joinTeamImg}
-              alt="The join a team modal, which takes an invite code"
-              caption="Joining takes a code, not an account hunt"
+              alt="The Teams screen, listing members, their roles and what each role can do"
+              caption="Your role says exactly what you can and can't do"
             />
           </Gallery>
           <div className="mt-10">
-            <Prose>
-              Creating a team asks for a name and nothing else. Description and invites are both optional, because a
-              setup form is the first thing a new user meets and the fastest way to lose them. Joining takes an invite
-              code that expires after seven days, so a code leaked into a group chat doesn't stay a way in forever.
-            </Prose>
+          <Prose>
+            A booking page never says why a time is taken. If a connected calendar can't be checked, those times are hidden rather than risking a double booking.
+          </Prose>
           </div>
         </Section>
 
-        <Section heading="Consolidating the workflow">
-          <Prose>Schedaddle pulls every job into one system.</Prose>
-          <ComparisonTable headings={["Feature", "Current workflow", "Our solution"]} rows={comparison} />
+        <Section heading="What changed for a team">
+          <ComparisonTable headings={["Job", "Before", "In Schedaddle"]} rows={comparison} />
+        </Section>
+
+        <Section heading="What I'd measure next">
+          <Prose>
+            The app is live, but I don't have usage results yet. These are targets, not outcomes: at least 80% of people answer a poll before its deadline, and a guest adds their availability in under a minute.
+          </Prose>
+          <Prose>
+            The number I care about most is conflict-free schedules published per active team, per week. If teams are still scheduling in the group chat, it isn't working yet.
+          </Prose>
         </Section>
 
         <CaseStudyFoot nextLabel="Next: DIG Magazine" nextTo="/work/dig" />
