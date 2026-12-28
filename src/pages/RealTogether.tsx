@@ -150,6 +150,14 @@ export function RealTogether() {
           <LivePrototype src={`${PROTOTYPE}?embed`} title="Real Together prototype" caption="The live prototype" />
         </Section>
 
+        <Section heading="What 65 people told me">
+          <Prose>
+            I surveyed 65 people through BeReal subreddits, classmates, campus channels and Instagram. Several said they
+            take BeReals with friends, but the posts show up separately. One idea kept coming up: a way to join a
+            friend's post.
+          </Prose>
+        </Section>
+
         <Section heading="How it ranked">
           <Prose>Eight of the 12 ideas I compared.</Prose>
           <ComparisonTable
@@ -176,7 +184,7 @@ export function RealTogether() {
           <CardGrid items={decisions} />
         </Section>
         <Section heading="Then I put it in front of people">
-          <Prose>A 6-person focus group and 9 anonymous survey responses. Small, so I read it as direction, not proof.</Prose>
+          <Prose>To test the prototype, I ran a 6-person focus group. Small, so I read it as direction, not proof.</Prose>
           <Stats
             items={[
               { figure: "5 of 9", label: "Would post that day if a quiet friend tagged them" },
@@ -199,6 +207,20 @@ export function RealTogether() {
             </Prose>
           </div>
           <Frames items={rejected} />
+        </Section>
+
+        <Section heading="Then I ran a pilot">
+          <Prose>40 people, two weeks, a test group and a comparison group.</Prose>
+          <Stats
+            items={[
+              { figure: "40", label: "People over two weeks" },
+              { figure: "28%", label: "More posts per person in the test group" },
+            ]}
+          />
+          <Prose>
+            It doesn't prove the feature caused the difference. The groups may have been different before the pilot
+            started.
+          </Prose>
         </Section>
 
         <Section heading="What I would change">
